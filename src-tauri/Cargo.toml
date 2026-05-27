@@ -1,0 +1,32 @@
+[package]
+name = "peruse"
+version = "0.1.0"
+description = "Peruse — a focused PDF reader"
+authors = []
+edition = "2021"
+
+[lib]
+name = "peruse_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri          = { version = "2", features = [] }
+tauri-plugin-store = "2"
+tauri-plugin-sql   = { version = "2", features = ["sqlite"] }
+
+# System keyring — replaces tauri-plugin-stronghold which has Tauri v2 stability issues
+keyring = "3"
+
+# HTTP client for LLM request forwarding and streaming (SSE)
+reqwest = { version = "0.12", features = ["json", "stream"] }
+
+# Async runtime (Tauri already pulls tokio, but we declare it explicitly
+# so we can use tokio::sync::Mutex for the active-stream cancellation token)
+tokio = { version = "1", features = ["full"] }
+
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures-util = "0.3"
